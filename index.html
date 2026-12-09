@@ -1,0 +1,102 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>دين - مواقيت الصلاة والقرآن والأذكار</title>
+<meta name="description" content="دين: تطبيق إسلامي مجاني يعمل بدون إنترنت. مواقيت الصلاة، القرآن الكريم مع التلاوة والتفسير الميسر، البخاري ومسلم، الأذكار، المسبحة، ومكتبة كتب إسلامية.">
+<meta name="application-name" content="دين"><meta name="apple-mobile-web-app-title" content="دين"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta property="og:type" content="website"><meta property="og:locale" content="ar_AR"><meta property="og:title" content="دين - مواقيت الصلاة والقرآن والأذكار"><meta property="og:description" content="مواقيت الصلاة، القرآن، الحديث، الأذكار، ومكتبة كتب إسلامية تعمل بدون إنترنت.">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"دين","alternateName":"Deen","inLanguage":"ar","applicationCategory":"LifestyleApplication","operatingSystem":"Any","description":"مواقيت الصلاة والقرآن والحديث والأذكار ومكتبة كتب إسلامية.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0f3b36">
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Reem+Kufi:wght@400;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/adhan@4.4.3/lib/bundles/adhan.umd.min.js"></script>
+<style>
+:root{--bg:#f3ead3;--fg:#16302c;--deep:#0f3b36;--gold:#b8903f;--box:#fbf6e8}
+@media(prefers-color-scheme:dark){:root{--bg:#0b201e;--fg:#eee3c6;--box:#12302c;color-scheme:dark}}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/2 'Reem Kufi',sans-serif}
+header{background:var(--deep) repeating-conic-gradient(from 22.5deg,#b8903f22 0 45deg,transparent 0 90deg) 0 0/48px 48px;color:#f0d89a;text-align:center;padding:12px;border-bottom:4px double var(--gold)}
+h1{font:700 52px/1.4 'Aref Ruqaa',serif;margin:0}
+nav{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:10px;max-width:700px;margin:auto}
+.g{display:grid;gap:8px;text-align:center}.five{grid-template-columns:repeat(5,1fr);font-size:15px}.two{grid-template-columns:1fr 1fr}.big{font-size:24px}progress{width:100%;accent-color:var(--gold)}
+button,select,input{font:inherit;color:var(--fg);background:var(--box);border:1px solid var(--gold);border-radius:20px 4px;padding:4px 14px;max-width:100%}
+nav button{padding:6px 2px;font-size:14px;line-height:1.6}nav span{display:block;font-size:26px}button.on{background:var(--deep);color:#f0d89a}
+main{max-width:700px;margin:auto;padding:12px}
+.c{background:var(--box);border:1px solid var(--gold);border-radius:28px 6px;padding:10px 16px;margin:10px 0}
+.r{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}a{color:var(--gold)}audio{width:100%}textarea.q{width:100%;box-sizing:border-box;font:inherit;color:var(--fg);background:var(--box);border:1px solid var(--gold);border-radius:20px 4px;padding:8px 14px;line-height:1.8;resize:vertical}
+</style></head><body><header><h1>دين</h1><div id="next"></div></header><nav id="nav"></nav><main id="m"></main><noscript><p>دين: مواقيت الصلاة، القرآن الكريم، الحديث، الأذكار، المسبحة، ومكتبة كتب إسلامية. يحتاج تفعيل جافاسكربت.</p></noscript>
+<script>
+const $=s=>document.querySelector(s),m=$('#m');
+const load=(k,d)=>{try{return JSON.parse(localStorage[k])}catch{return d}},save=(k,v)=>localStorage[k]=JSON.stringify(v);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+const norm=s=>s.replace(/[\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي');
+const card=h=>`<div class="c">${h}</div>`;
+async function data(url){const c=await caches.open('deen-data');let r=await c.match(url);if(!r){r=await fetch(url);if(!r.ok)throw 0;await c.put(url,r.clone())}return r.json()}
+const Q='https://api.alquran.cloud/v1/quran/',H='https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/';
+const quran=async(e='quran-simple')=>(await data(Q+e)).data.surahs;
+const hadith=async b=>(await data(H+'ara-'+b+'.json')).hadiths.filter(h=>h.text);
+
+const BK=[{n:'رياض الصالحين',f:'riyad-salihin',h:1},{n:'صحيح البخاري',f:'bukhari',h:1},{n:'صحيح مسلم',f:'muslim',h:1},{n:'الأصول الثلاثة',f:'usul-thalatha'},{n:'كتاب التوحيد',f:'tawhid'},{n:'فقه السنة - الجزء الأول: العبادات',f:'fiqh-sunnah-1'},{n:'فقه السنة - الجزء الثاني: الأسرة والحدود والجنايات',f:'fiqh-sunnah-2'},{n:'الداء والدواء',f:'dawaa'},{n:'مدارج السالكين',f:'madarij'},{n:'الفتوحات الإسلامية عبر العصور',f:'futuhat'},{n:'عظماء الإسلام عبر التاريخ',f:'uzama'}];
+const bookRow=b=>card(`<div class="r"><b>${b.n}</b><a target="_blank" rel="noopener" href="books/${b.f}.pdf" data-bk="books/${b.f}.pdf">افتح الكتاب</a></div>`);
+const cacheBk=()=>document.querySelectorAll('[data-bk]').forEach(a=>a.onclick=()=>{caches.open('deen-data').then(c=>c.add(a.dataset.bk)).catch(()=>{})});
+// المواقيت
+const cities={'الدمام':[26.4207,50.0888],'الرياض':[24.7136,46.6753],'مكة':[21.3891,39.8579],'المدينة':[24.4672,39.6111],'جدة':[21.4858,39.1925]};
+const P={fajr:'الفجر',dhuhr:'الظهر',asr:'العصر',maghrib:'المغرب',isha:'العشاء'};
+let pos=load('pos',cities['الدمام']);
+function times(d=new Date()){const p=adhan.CalculationMethod.UmmAlQura();
+if(new Intl.DateTimeFormat('en-u-ca-islamic-umalqura',{month:'numeric'}).format(d)==='9')p.ishaInterval=120;
+return new adhan.PrayerTimes(new adhan.Coordinates(...pos),d,p)}
+const fmt=d=>d.toLocaleTimeString('ar-SA',{hour:'2-digit',minute:'2-digit'});
+setInterval(()=>{if(!window.adhan)return;const n=new Date(),t=times();
+let k=Object.keys(P).find(k=>t[k]>n),at=k?t[k]:times(new Date(+n+864e5)).fajr;
+$('#next').textContent=`الصلاة القادمة: ${P[k||'fajr']} ${fmt(at)}`},1000);
+// الصفحات
+const tabs={
+'الرئيسية'(){const t=times(),n=new Date(),d=Math.floor(n/864e5),l=load('tasks',[]),done=l.filter(x=>x.done===n.toDateString()).length;
+const ay=[['أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ','الرعد 28'],['فَإِنَّ مَعَ الْعُسْرِ يُسْرًا','الشرح 5'],['فَاذْكُرُونِي أَذْكُرْكُمْ','البقرة 152']][d%3];
+const hd=[['إنما الأعمال بالنيات','البخاري 1'],['الدين النصيحة','مسلم 55'],['من سلك طريقًا يلتمس فيه علمًا سهل الله له به طريقًا إلى الجنة','مسلم 2699']][d%3];
+m.innerHTML=card(`<div class="r"><b>${n.toLocaleDateString('ar-SA-u-ca-islamic-umalqura',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</b></div><div class="g five">${Object.keys(P).map(k=>`<div>${P[k]}<br><small>${fmt(t[k])}</small></div>`).join('')}</div>`)+
+card(`<b>آية اليوم</b><p class="big">﴿${ay[0]}﴾</p><small>${ay[1]}</small>`)+card(`<b>حديث اليوم</b><p class="big">«${hd[0]}»</p><small>${hd[1]}</small>`)+
+`<div class="g two">${card(`<b>المسبحة</b><br><button id="tb" class="big">${load('tb',0)}</button><br><button id="tz">تصفير</button>`)}${card(`<b>مهام اليوم</b><p class="big">${done} / ${l.length}</p><progress value="${done}" max="${l.length||1}"></progress>`)}</div>`;
+const tb=v=>{save('tb',v);$('#tb').textContent=v};$('#tb').onclick=()=>tb(load('tb',0)+1);$('#tz').onclick=()=>tb(0)},
+'الصلاة'(){const t=times();m.innerHTML=card(Object.keys(P).map(k=>`<div class="r"><b>${P[k]}</b><span>${fmt(t[k])}</span></div>`).join(''))+
+card(`<select id="city"><option>اختر المدينة</option>${Object.keys(cities).map(c=>`<option>${c}</option>`).join('')}</select> <button id="gps">موقعي</button>`);
+const set=p=>{pos=p;save('pos',p);tabs['الصلاة']()};
+$('#city').onchange=e=>set(cities[e.target.value]);$('#gps').onclick=()=>navigator.geolocation.getCurrentPosition(p=>set([p.coords.latitude,p.coords.longitude]),()=>alert('تعذر تحديد الموقع'));
+},
+async 'القرآن'(){const[s,t,r]=await Promise.all([quran(),quran('ar.muyassar'),data('https://mp3quran.net/api/v3/reciters?language=ar')]);
+const rs=r.reciters.flatMap(x=>x.moshaf.map(y=>({n:x.name+' - '+y.name,u:y.server,l:y.surah_list.split(',')})));
+m.innerHTML=`<select id="s">${s.map((x,i)=>`<option value="${i}">${x.name}</option>`).join('')}</select> <select id="q">${rs.map((x,i)=>`<option value="${i}">${esc(x.n)}</option>`).join('')}</select><audio id="a" controls></audio><button id="dl">حفظ التلاوة بدون نت</button> <label><input type="checkbox" id="tf"> التفسير الميسر</label><div id="v"></div>`;
+let url;const show=()=>{const i=+$('#s').value,x=rs[$('#q').value];
+url=x.l.includes(String(i+1))?x.u+String(i+1).padStart(3,'0')+'.mp3':'';url?$('#a').src=url:$('#a').removeAttribute('src');
+$('#v').innerHTML=card(s[i].ayahs.map((a,j)=>$('#tf').checked?`<p>${a.text} (${a.numberInSurah})<br><small>${t[i].ayahs[j].text}</small></p>`:`${a.text} ﴿${a.numberInSurah}﴾ `).join(''))};
+$('#s').onchange=$('#q').onchange=$('#tf').onchange=show;show();
+$('#dl').onclick=async()=>{try{await (await caches.open('deen-data')).add(url);alert('تم الحفظ')}catch{alert('هذا المصدر لم يسمح بالحفظ')}}},
+async 'الحديث'(){m.innerHTML=`<h3>كتب الحديث (PDF)</h3>${BK.filter(b=>b.h).map(bookRow).join('')}<select id="b"><option value="bukhari">صحيح البخاري</option><option value="muslim">صحيح مسلم</option></select> <input id="f" placeholder="ابحث"><div id="v">جارٍ التحميل</div>`;
+const show=async()=>{const h=await hadith($('#b').value),q=norm($('#f').value);$('#v').innerHTML=h.filter(x=>norm(x.text).includes(q)).slice(0,40).map(x=>card(`${esc(x.text)}<br><small>رقم ${x.hadithnumber}</small>`)).join('')||'لا توجد نتائج'};
+$('#b').onchange=$('#f').onchange=show;cacheBk();await show()},
+'اسأل بالدليل'(){m.innerHTML=`<p>اكتب سؤالك بشكل عادي (مثل: ما فضل الصبر؟) وستظهر لك الآيات والأحاديث بنصها. هذا بحث وليس فتوى.</p><textarea id="f" class="q" rows="2" name="dalil-question" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" placeholder="اكتب سؤالك هنا"></textarea><button id="go">ابحث</button><div id="v"></div>`;
+const stop=new Set('ما ماذا هو هي هل كيف لماذا متى اين من في على عن الى هذا هذه ذلك التي الذي او ثم عند كان يكون لا ان حكم معنى قال يا'.split(' ').map(norm));
+const words=t=>[...new Set(norm(t).replace(/[^\u0621-\u064A\s]/g,' ').split(/\s+/).filter(w=>w&&!stop.has(w)).map(w=>w.replace(/^ال/,'')).filter(w=>w.length>1))];
+const rank=(list,get,k)=>{const need=k.length<=2?k.length:Math.ceil(k.length*.6);return list.map(x=>{const t=norm(get(x));return[k.filter(w=>t.includes(w)).length,x]}).filter(r=>r[0]>=need).sort((p,q)=>q[0]-p[0]).map(r=>r[1])};
+const run=async()=>{const k=words($('#f').value);if(!k.length)return;$('#v').textContent='جارٍ البحث';try{
+const s=await quran(),all=s.flatMap(x=>x.ayahs.map(a=>({a,x})));
+const res=rank(all,o=>o.a.text,k).slice(0,15).map(o=>card(`${o.a.text}<br><small>${o.x.name}، آية ${o.a.numberInSurah}</small>`));
+for(const[b,n]of[['bukhari','البخاري'],['muslim','مسلم']])rank(await hadith(b),h=>h.text,k).slice(0,10).forEach(h=>res.push(card(`${esc(h.text)}<br><small>${n} ${h.hadithnumber}</small>`)));
+$('#v').innerHTML=res.join('')||'لا توجد نتائج، جرّب كلمات أخرى'}catch{$('#v').textContent='تعذر التحميل، اتصل بالإنترنت أول مرة'}};
+$('#go').onclick=run;$('#f').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();run()}}},
+'الأذكار'(){const z={'الصباح والمساء':[['آية الكرسي (البقرة 255)',1],['اللهم أنت ربي لا إله إلا أنت، خلقتني وأنا عبدك، وأنا على عهدك ووعدك ما استطعت، أعوذ بك من شر ما صنعت، أبوء لك بنعمتك علي، وأبوء بذنبي فاغفر لي، فإنه لا يغفر الذنوب إلا أنت',1],['بسم الله الذي لا يضر مع اسمه شيء في الأرض ولا في السماء وهو السميع العليم',3],['سبحان الله وبحمده',100]],
+'بعد الصلاة':[['أستغفر الله',3],['اللهم أنت السلام ومنك السلام، تباركت يا ذا الجلال والإكرام',1],['سبحان الله',33],['الحمد لله',33],['الله أكبر',33],['لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير',1]],
+'النوم':[['باسمك اللهم أموت وأحيا',1],['اللهم قني عذابك يوم تبعث عبادك',3]]};
+m.innerHTML=Object.entries(z).map(([k,l])=>`<h3>${k}</h3>`+l.map(([x,n])=>card(`${x}<br><button data-n="${n}">${n}</button>`)).join('')).join('');
+m.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{if(+b.textContent)b.textContent--})},
+'مهامي'(){const l=load('tasks',[]),day=new Date().toDateString();
+m.innerHTML=`<input id="tm" type="time"> <input id="f" placeholder="مهمة جديدة"> <button id="add">أضف</button>`+l.map((t,i)=>card(`<div class="r"><label><input type="checkbox" data-c="${i}" ${t.done===day?'checked':''}> ${t.time} ${esc(t.text)}</label><button data-d="${i}">حذف</button></div>`)).join('');
+const up=()=>{save('tasks',l);tabs['مهامي']()};
+$('#add').onclick=()=>{if($('#f').value){l.push({text:$('#f').value,time:$('#tm').value});l.sort((a,b)=>a.time.localeCompare(b.time));up()}};
+m.querySelectorAll('[data-c]').forEach(c=>c.onchange=()=>{l[c.dataset.c].done=c.checked?day:'';up()});m.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{l.splice(b.dataset.d,1);up()})},
+async 'المكتبة'(){const c=await caches.open('deen-user'),ks=(await c.keys()).filter(r=>r.url.includes('/book/'));
+m.innerHTML=card('<b>كتبي (تُحفظ على جهازك وتُقرأ بدون نت)</b><br><input type="file" id="bf" accept="application/pdf" multiple>')+ks.map((r,i)=>card(`<div class="r"><b>${esc(decodeURIComponent(r.url.split('/book/')[1]))}</b><button data-o="${i}">تجهيز للقراءة</button></div>`)).join('')+BK.map(bookRow).join('');cacheBk();
+$('#bf').onchange=async e=>{try{for(const f of e.target.files)await c.put('/book/'+encodeURIComponent(f.name.replace(/\.pdf$/i,'')),new Response(f,{headers:{'Content-Type':'application/pdf'}}));tabs['المكتبة']()}catch{alert('تعذر الحفظ، تأكد من المساحة')}};
+m.querySelectorAll('[data-o]').forEach(x=>x.onclick=async()=>{const u=URL.createObjectURL(await (await c.match(ks[x.dataset.o])).blob()),l=document.createElement('a');l.href=u;l.target='_blank';l.textContent='افتح الكتاب';x.replaceWith(l)})}
+};
+for(const k in tabs){const b=document.createElement('button');b.innerHTML=`<span>${{'الرئيسية':'🕌','الصلاة':'🕰️','القرآن':'📖','الحديث':'📜','اسأل بالدليل':'🔎','الأذكار':'📿','مهامي':'✅','المكتبة':'📚'}[k]}</span>${k}`;b.onclick=async()=>{document.querySelectorAll('nav button').forEach(x=>x.className='');b.className='on';m.textContent='جارٍ التحميل';try{await tabs[k]()}catch{m.textContent='تعذر التحميل. اتصل بالإنترنت أول مرة ثم أعد المحاولة.'}};$('#nav').append(b)}
+$('#nav button').click();
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');
+</script></body></html>
